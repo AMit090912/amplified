@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AmplifiedX · Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+      colors: { brand: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' } }
+    } } }
+  </script>
+</head>
+<body class="font-sans bg-[#fafaf9] text-zinc-900 antialiased">
+
+<div class="flex h-screen overflow-hidden">
+
+  <!-- Mobile sidebar backdrop -->
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-black/40 lg:hidden" onclick="toggleSidebar()"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside id="sidebar" class="fixed lg:relative inset-y-0 left-0 z-40 w-64 shrink-0 bg-zinc-900 text-zinc-300 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+    <div class="px-5 py-5 flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-bold shadow-sm">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="font-bold text-[15px] leading-tight text-white">AmplifiedX</div>
+        <div class="text-[11px] text-zinc-500 leading-tight">Admin Console</div>
+      </div>
+    </div>
+
+    <div class="px-3 mb-2">
+      <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold px-3 py-2">Operations</div>
+    </div>
+
+    <nav class="flex-1 px-3 space-y-0.5 text-sm overflow-y-auto">
+      <a href="#dashboard" class="adm-link" data-nav="dashboard">
+        <i data-lucide="layout-dashboard" class="w-[18px] h-[18px]"></i><span>Dashboard</span>
+      </a>
+      <a href="#clients" class="adm-link" data-nav="clients">
+        <i data-lucide="users" class="w-[18px] h-[18px]"></i><span>Clients</span>
+        <span class="ml-auto text-[10px] bg-zinc-700 px-1.5 py-0.5 rounded">6</span>
+      </a>
+      <a href="#workspace" class="adm-link" data-nav="workspace">
+        <i data-lucide="briefcase" class="w-[18px] h-[18px]"></i><span>AM Workspace</span>
+        <span class="ml-auto text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded">2</span>
+      </a>
+      <a href="#pipeline" class="adm-link" data-nav="pipeline">
+        <i data-lucide="git-branch" class="w-[18px] h-[18px]"></i><span>Content Pipeline</span>
+      </a>
+      <a href="#engagement" class="adm-link" data-nav="engagement">
+        <i data-lucide="zap" class="w-[18px] h-[18px]"></i><span>Engagement Pod</span>
+        <span class="ml-auto text-[10px] bg-amber-500 text-white px-1.5 py-0.5 rounded">8</span>
+      </a>
+      <a href="#safety" class="adm-link" data-nav="safety">
+        <i data-lucide="shield-check" class="w-[18px] h-[18px]"></i><span>Brand Safety</span>
+        <span class="ml-auto text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded">3</span>
+      </a>
+      <a href="#tickets" class="adm-link" data-nav="tickets">
+        <i data-lucide="life-buoy" class="w-[18px] h-[18px]"></i><span>Support Tickets</span>
+        <span id="adm-ticket-badge" class="ml-auto text-[10px] bg-blue-500 text-white px-1.5 py-0.5 rounded">2</span>
+      </a>
+
+      <div class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold px-3 pt-5 pb-2">Coming soon</div>
+      <a class="adm-link adm-link-disabled"><i data-lucide="bar-chart-3" class="w-[18px] h-[18px]"></i><span>Business Analytics</span></a>
+      <a class="adm-link adm-link-disabled"><i data-lucide="cog" class="w-[18px] h-[18px]"></i><span>Operations</span></a>
+    </nav>
+
+    <!-- Account -->
+    <div class="px-4 py-3 border-t border-zinc-800 flex items-center gap-2.5">
+      <div id="adm-avatar" class="w-8 h-8 rounded-full bg-gradient-to-br from-pink-400 to-orange-400 flex items-center justify-center text-white text-xs font-bold">SM</div>
+      <div class="flex-1 min-w-0">
+        <div id="adm-name" class="text-[13px] font-semibold truncate text-white">Sara Mehta</div>
+        <div id="adm-role" class="text-[11px] text-zinc-500 truncate">Account Manager</div>
+      </div>
+      <button onclick="logout()" title="Sign out" class="p-1.5 rounded-md hover:bg-zinc-800 text-zinc-400 hover:text-white">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="flex-1 overflow-y-auto">
+    <header class="sticky top-0 z-20 bg-white/85 backdrop-blur border-b border-zinc-200 px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-sm text-zinc-500 min-w-0">
+        <button onclick="toggleSidebar()" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-zinc-100 shrink-0" aria-label="Open menu">
+          <i data-lucide="menu" class="w-5 h-5 text-zinc-700"></i>
+        </button>
+        <span class="hidden sm:inline">Admin</span><span class="hidden sm:inline">/</span>
+        <span id="crumb-page" class="text-zinc-900 font-medium truncate">Dashboard</span>
+      </div>
+      <div class="flex items-center gap-1 sm:gap-2">
+        <a href="index.html" class="hidden md:flex text-xs text-zinc-500 hover:text-brand-600 font-medium items-center gap-1.5">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>View as client
+        </a>
+        <div class="relative hidden lg:block">
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"></i>
+          <input class="text-sm pl-9 pr-3 py-1.5 rounded-lg border border-zinc-200 bg-zinc-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-200 w-72" placeholder="Search clients, posts..."/>
+        </div>
+        <button class="lg:hidden p-2 rounded-lg hover:bg-zinc-100" aria-label="Search">
+          <i data-lucide="search" class="w-[18px] h-[18px] text-zinc-700"></i>
+        </button>
+        <button class="p-2 rounded-lg hover:bg-zinc-100 relative">
+          <i data-lucide="bell" class="w-[18px] h-[18px] text-zinc-700"></i>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-rose-500"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section data-page="dashboard" class="adm-page px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1320px]">
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight" id="dash-greeting">Welcome back, Sara</h1>
+        <p class="text-zinc-500 mt-1">Here's the state of the business — May 2026</p>
+      </div>
+
+      <!-- Top metrics -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card"><div class="text-xs text-zinc-500">MRR</div><div class="text-2xl font-bold mt-1">$10,999</div><div class="text-xs text-emerald-600 font-medium mt-0.5">↑ 4.8% vs Apr</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">ARR</div><div class="text-2xl font-bold mt-1">$131,988</div><div class="text-xs text-emerald-600 font-medium mt-0.5">+$18.2K YoY</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Active Clients</div><div class="text-2xl font-bold mt-1">6</div><div class="text-xs text-emerald-600 font-medium mt-0.5">+2 this month</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">NRR · Churn</div><div class="text-2xl font-bold mt-1">118% · 4.2%</div><div class="text-xs text-zinc-500 mt-0.5">NPS 67</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+        <!-- Revenue chart -->
+        <div class="lg:col-span-2 bg-white border border-zinc-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold">MRR trend</h3>
+            <span class="text-xs text-zinc-500">Last 7 months</span>
+          </div>
+          <canvas id="adm-revenue-chart" height="80"></canvas>
+        </div>
+
+        <!-- Health distribution -->
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+          <h3 class="font-semibold mb-4">Client health</h3>
+          <div id="health-dist" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- At-risk -->
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold">At-risk clients</h3>
+            <a href="#clients" class="text-xs text-brand-600 hover:text-brand-700 font-medium">View all →</a>
+          </div>
+          <div id="at-risk" class="space-y-3"></div>
+        </div>
+        <!-- Activity feed -->
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+          <h3 class="font-semibold mb-4">Recent activity</h3>
+          <div id="activity" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLIENTS ============ -->
+    <section data-page="clients" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1400px]">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">Clients</h1>
+          <p class="text-zinc-500 mt-1">All accounts · filter, sort, drill in</p>
+        </div>
+        <div class="flex gap-2">
+          <select id="filter-tier" onchange="renderClients()" class="text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white">
+            <option value="">All tiers</option><option>SPARK</option><option>PRO</option><option>ELITE</option>
+          </select>
+          <select id="filter-status" onchange="renderClients()" class="text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white">
+            <option value="">All status</option><option value="healthy">Healthy</option><option value="expansion">Expansion</option><option value="at-risk">At-risk</option><option value="churning">Churning</option>
+          </select>
+          <button class="text-sm bg-brand-600 hover:bg-brand-700 text-white rounded-lg px-3 py-2 flex items-center gap-2"><i data-lucide="plus" class="w-4 h-4"></i>Add client</button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="bg-zinc-50 border-b border-zinc-200 text-left text-xs uppercase tracking-wider text-zinc-500">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Client</th>
+                <th class="px-3 py-3 font-semibold">Tier</th>
+                <th class="px-3 py-3 font-semibold">Health</th>
+                <th class="px-3 py-3 font-semibold">AM</th>
+                <th class="px-3 py-3 font-semibold">Last login</th>
+                <th class="px-3 py-3 font-semibold">Posts MTD</th>
+                <th class="px-3 py-3 font-semibold">Opps</th>
+                <th class="px-3 py-3 font-semibold">MRR</th>
+                <th class="px-3 py-3 font-semibold">Renewal</th>
+                <th class="px-5 py-3 font-semibold w-8"></th>
+              </tr>
+            </thead>
+            <tbody id="clients-tbody" class="divide-y divide-zinc-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AM WORKSPACE ============ -->
+    <section data-page="workspace" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1320px]">
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight">My Workspace</h1>
+        <p class="text-zinc-500 mt-1">What needs you today, ranked by urgency</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card"><div class="text-xs text-zinc-500">My clients</div><div class="text-2xl font-bold mt-1" id="ws-clients">3</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">At-risk</div><div class="text-2xl font-bold mt-1 text-rose-600" id="ws-risk">1</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Pending approvals</div><div class="text-2xl font-bold mt-1">7</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Posts live today</div><div class="text-2xl font-bold mt-1">4</div></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+          <h3 class="font-semibold mb-4 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>Needs attention</h3>
+          <div id="ws-attention" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white border border-zinc-200 rounded-2xl p-6">
+          <h3 class="font-semibold mb-4 flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-brand-600"></i>Today's tasks</h3>
+          <div id="ws-tasks" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTENT PIPELINE ============ -->
+    <section data-page="pipeline" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1400px]">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div>
+          <h1 class="text-3xl font-bold tracking-tight">Content Pipeline</h1>
+          <p class="text-zinc-500 mt-1">Every post across every client · master kanban</p>
+        </div>
+        <div class="flex gap-2">
+          <select id="pipeline-client" onchange="renderPipeline()" class="text-sm border border-zinc-200 rounded-lg px-3 py-2 bg-white">
+            <option value="">All clients</option>
+          </select>
+        </div>
+      </div>
+      <div id="adm-kanban" class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>
+    </section>
+
+    <!-- ============ ENGAGEMENT POD ============ -->
+    <section data-page="engagement" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1320px]">
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight">Engagement Pod</h1>
+        <p class="text-zinc-500 mt-1">Daily engagement actions for the pod · log each action when complete</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card"><div class="text-xs text-zinc-500">Today</div><div class="text-2xl font-bold mt-1"><span id="eg-today">4</span> / <span class="text-zinc-400">12</span></div><div class="text-xs text-zinc-500 mt-0.5">delivered / planned</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">This week</div><div class="text-2xl font-bold mt-1">41 / <span class="text-zinc-400">60</span></div><div class="text-xs text-emerald-600 font-medium mt-0.5">on track</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Reach lift</div><div class="text-2xl font-bold mt-1">+38%</div><div class="text-xs text-zinc-500 mt-0.5">vs no engagement</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Pod health</div><div class="text-2xl font-bold mt-1 text-emerald-600">Healthy</div><div class="text-xs text-zinc-500 mt-0.5">no rate limits</div></div>
+      </div>
+
+      <div class="flex items-center gap-2 mb-4">
+        <button onclick="setEgFilter('all')" class="cat-chip eg-filter active" data-filter="all">All actions</button>
+        <button onclick="setEgFilter('pending')" class="cat-chip eg-filter" data-filter="pending">Pending</button>
+        <button onclick="setEgFilter('done')" class="cat-chip eg-filter" data-filter="done">Done</button>
+        <button onclick="setEgFilter('high')" class="cat-chip eg-filter" data-filter="high">High priority</button>
+      </div>
+
+      <div id="eg-list" class="space-y-2"></div>
+    </section>
+
+    <!-- ============ BRAND SAFETY ============ -->
+    <section data-page="safety" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1180px]">
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight">Brand Safety Queue</h1>
+        <p class="text-zinc-500 mt-1">Pre-flight QA · catch NDA leaks, unsupported claims, and tone risks before publish</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card"><div class="text-xs text-zinc-500">Flagged this week</div><div class="text-2xl font-bold mt-1">5</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Incidents prevented</div><div class="text-2xl font-bold mt-1 text-emerald-600">3</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Avg resolution</div><div class="text-2xl font-bold mt-1">4.2h</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">First-pass rate</div><div class="text-2xl font-bold mt-1">87%</div></div>
+      </div>
+
+      <div id="safety-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ============ SUPPORT TICKETS ============ -->
+    <section data-page="tickets" class="adm-page hidden px-4 sm:px-6 lg:px-8 py-5 lg:py-7 max-w-[1180px]">
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight">Support Tickets</h1>
+        <p class="text-zinc-500 mt-1">Help requests submitted by clients · respond within SLA</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+        <div class="metric-card"><div class="text-xs text-zinc-500">Open</div><div class="text-2xl font-bold mt-1" id="t-open">2</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">High priority</div><div class="text-2xl font-bold mt-1 text-rose-600" id="t-high">1</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">Avg response</div><div class="text-2xl font-bold mt-1">2.4h</div></div>
+        <div class="metric-card"><div class="text-xs text-zinc-500">SLA compliance</div><div class="text-2xl font-bold mt-1 text-emerald-600">96%</div></div>
+      </div>
+
+      <div id="tickets-list" class="space-y-3"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ CLIENT 360 MODAL ============ -->
+<div id="client360-modal" class="hidden fixed inset-0 z-40 bg-black/40 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+    <div id="client360-body"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-zinc-900 text-white text-sm px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/admin.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

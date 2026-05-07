@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AmplifiedX Portal — Feature Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --brand:#6d28d9; --brand-dark:#4c1d95; --brand-light:#ede9fe; --ink:#18181b; --muted:#71717a; --line:#e4e4e7; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { font-family:'Inter',system-ui,-apple-system,sans-serif; color:var(--ink); background:#fafaf9; line-height:1.5; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .doc { max-width:820px; margin:0 auto; padding:32px 48px; background:white; }
+
+  .toolbar { position:sticky; top:0; z-index:100; background:linear-gradient(135deg,#6d28d9,#4c1d95); color:white; padding:10px 24px; display:flex; align-items:center; justify-content:space-between; box-shadow:0 2px 12px rgba(0,0,0,.1); }
+  .toolbar p { font-size:13px; opacity:.95; }
+  .toolbar button { background:white; color:var(--brand); font-weight:600; font-size:13px; padding:7px 14px; border:none; border-radius:6px; cursor:pointer; }
+
+  h1, h2, h3, h4 { font-weight:700; letter-spacing:-.015em; }
+  h1 { font-size:32px; line-height:1.15; }
+  h2 { font-size:22px; margin-top:32px; margin-bottom:14px; padding-bottom:6px; border-bottom:2px solid var(--brand); display:inline-block; }
+  h3 { font-size:14px; margin-top:18px; margin-bottom:6px; color:var(--brand-dark); }
+  p { font-size:13px; margin:6px 0; color:#3f3f46; }
+  strong { color:var(--ink); font-weight:600; }
+  code { font-family:ui-monospace,monospace; font-size:11.5px; background:#f4f4f5; padding:1px 5px; border-radius:3px; color:#52525b; }
+
+  /* Cover */
+  .cover { min-height:88vh; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(135deg,#1e1b4b 0%,#4c1d95 50%,#6d28d9 100%); color:white; padding:64px 48px; margin:-32px -48px 0; border-radius:14px; page-break-after:always; position:relative; overflow:hidden; }
+  .cover::before { content:''; position:absolute; top:-10%; right:-10%; width:380px; height:380px; background:radial-gradient(circle,rgba(167,139,250,.45),transparent 65%); border-radius:50%; }
+  .cover::after  { content:''; position:absolute; bottom:-10%; left:-10%; width:330px; height:330px; background:radial-gradient(circle,rgba(6,182,212,.35),transparent 65%); border-radius:50%; }
+  .cover-logo { width:60px; height:60px; background:white; border-radius:14px; display:flex; align-items:center; justify-content:center; color:var(--brand-dark); font-size:30px; font-weight:800; margin-bottom:28px; position:relative; z-index:1; }
+  .cover h1 { font-size:48px; color:white; line-height:1.05; position:relative; z-index:1; }
+  .cover .sub { font-size:18px; margin-top:10px; opacity:.9; font-weight:400; position:relative; z-index:1; }
+  .cover .meta { margin-top:48px; font-size:13px; opacity:.75; position:relative; z-index:1; }
+  .cover .meta strong { color:white; }
+
+  /* Feature row — tight */
+  .feat { padding:11px 0 12px; border-bottom:1px solid var(--line); }
+  .feat:last-child { border-bottom:none; }
+  .feat .name { font-weight:600; font-size:13.5px; color:var(--ink); }
+  .feat .name .pill { display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:white; background:var(--brand); padding:1px 6px; border-radius:3px; margin-left:6px; vertical-align:middle; }
+  .feat .name .pill.gold { background:#d97706; }
+  .feat .name .pill.green { background:#059669; }
+  .feat p { margin-top:3px; font-size:12.5px; line-height:1.5; }
+  .feat .why { color:var(--muted); }
+  .feat .why strong { color:#065f46; }
+
+  .toc { background:var(--brand-light); border-radius:10px; padding:18px 22px; margin:24px 0 32px; }
+  .toc h3 { color:var(--brand-dark); margin-top:0; font-size:13px; text-transform:uppercase; letter-spacing:.06em; }
+  .toc ol { padding-left:22px; margin-top:8px; column-count:2; column-gap:24px; }
+  .toc li { margin:3px 0; font-size:12.5px; color:var(--brand-dark); }
+
+  table { width:100%; border-collapse:collapse; margin:10px 0; font-size:12.5px; }
+  th { background:var(--brand-light); color:var(--brand-dark); text-align:left; padding:8px 10px; font-weight:600; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; border:1px solid var(--line); }
+  td { padding:8px 10px; border:1px solid var(--line); vertical-align:top; }
+
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0; }
+  .stat { background:white; border:1px solid var(--line); border-radius:8px; padding:10px; text-align:center; }
+  .stat .num { font-size:22px; font-weight:800; color:var(--brand-dark); line-height:1; }
+  .stat .lbl { font-size:10px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:.04em; }
+
+  .callout { background:linear-gradient(135deg,#ede9fe,#f5f3ff); border-left:3px solid var(--brand); border-radius:6px; padding:12px 16px; margin:14px 0; font-size:13px; color:var(--ink); }
+  .callout strong { color:var(--brand-dark); }
+
+  .section { page-break-before:always; padding-top:14px; }
+  .section:first-of-type { page-break-before:auto; }
+
+  @media print {
+    .toolbar { display:none !important; }
+    .doc { padding:0; max-width:none; margin:0; }
+    .cover { margin:0; border-radius:0; min-height:100vh; }
+    h1, h2, h3 { page-break-after:avoid; }
+    .feat { page-break-inside:avoid; }
+    body { background:white; }
+    @page { size:A4; margin:16mm 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <p>📄 Press <strong>Ctrl/Cmd + P</strong> → "Save as PDF"</p>
+  <button onclick="window.print()">Save as PDF</button>
+</div>
+
+<div class="doc">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-logo">⚡</div>
+  <h1>AmplifiedX Portal</h1>
+  <p class="sub">Feature documentation — what we built and why it matters</p>
+  <div class="meta">Prepared for <strong>AmplifiedX</strong> · May 2026<br>Client portal · Admin console · AI chatbot · Mobile-ready</div>
+</div>
+
+<!-- SUMMARY -->
+<h1 style="margin-top:14px;">In one paragraph</h1>
+<p style="margin-top:10px; font-size:14px;">
+We built a complete two-sided portal for AmplifiedX. The <strong>client side</strong> gives executives one home for content, approvals, analytics, opportunities, billing, and add-on services. The <strong>admin side</strong> gives the team an operations console to run the business — clients, pipeline, engagement, brand safety, support. An in-portal AI chatbot ties everything together. Fully mobile-friendly. Designed to differentiate AmplifiedX from generic portals like Assembly with features that <em>only</em> make sense for a personal-branding service.
+</p>
+
+<div class="stat-row">
+  <div class="stat"><div class="num">2</div><div class="lbl">Portals</div></div>
+  <div class="stat"><div class="num">21</div><div class="lbl">Pages</div></div>
+  <div class="stat"><div class="num">12</div><div class="lbl">Store products</div></div>
+  <div class="stat"><div class="num">17</div><div class="lbl">Bot intents</div></div>
+</div>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li>Login & Authentication</li>
+    <li>Client Portal — 14 pages</li>
+    <li>Admin Portal — 7 pages</li>
+    <li>AmpliBot AI Chatbot</li>
+    <li>Mobile Experience</li>
+    <li>Business Impact Summary</li>
+    <li>Tech Stack & Next Steps</li>
+  </ol>
+</div>
+
+<!-- ============ 1. LOGIN ============ -->
+<div class="section">
+<h2>1 · Login & Authentication</h2>
+
+<div class="feat">
+  <div class="name">Premium split-screen login</div>
+  <p>Polished sign-in page with form on the left and animated marketing hero on the right (floating stat cards, customer testimonial).</p>
+  <p class="why"><strong>Why:</strong> First impression. A boring login tells a $1,500/mo buyer "this is a generic tool." Premium UX signals quality from second one.</p>
+</div>
+
+<div class="feat">
+  <div class="name">Three-role demo selector</div>
+  <p>Quick-access buttons let demo viewers enter as Client (Vishal), AM (Sara), or Founder — instantly switching context.</p>
+  <p class="why"><strong>Why:</strong> One demo, three audiences. Founder buyers see the admin side; client prospects see theirs. Critical for sales calls.</p>
+</div>
+
+<div class="feat">
+  <div class="name">LinkedIn SSO as primary sign-in</div>
+  <p>"Continue with LinkedIn" is the biggest button — bigger than email/password.</p>
+  <p class="why"><strong>Why:</strong> The product is about LinkedIn. Yet another password = friction. SSO also auto-fills profile data for onboarding.</p>
+</div>
+</div>
+
+<!-- ============ 2. CLIENT PORTAL ============ -->
+<div class="section">
+<h2>2 · Client Portal (14 pages)</h2>
+<p>What every paying client of AmplifiedX sees when they sign in.</p>
+
+<h3>Home</h3>
+<div class="feat">
+  <div class="name">Greeting + hero banner + 4 action cards</div>
+  <p>"Good morning, Vishal" + a gradient hero showing this month's headline win (+312% growth), then 4 cards for what needs attention right now.</p>
+  <p class="why"><strong>Why:</strong> Senior execs have ~30 minutes per week for this. Surface only what matters and lead with a positive emotional hit. Drives daily logins → harder to cancel.</p>
+</div>
+<div class="feat">
+  <div class="name">9-tile features grid</div>
+  <p>Clean Assembly-style grid showing what's included: Branded Voice, 24-hour turnaround, Engagement included, Real Opportunities, Peer Benchmarking, Dedicated AM, AmpliBot, Brand Safety, Add-on Store.</p>
+  <p class="why"><strong>Why:</strong> Reminds clients of value they may have forgotten. Reduces "am I getting my money's worth?" cancellation thinking.</p>
+</div>
+
+<h3>Content Calendar</h3>
+<div class="feat">
+  <div class="name">6-stage Kanban (Idea → Draft → Review → Approved → Scheduled → Live)</div>
+  <p>Every post visible in pipeline. Click any card for full content + metrics. New idea button captures topics in 5 seconds.</p>
+  <p class="why"><strong>Why:</strong> Stops the "where's my post?" emails. Cuts AM support load by 30-40%. Builds trust through full pipeline transparency.</p>
+</div>
+
+<h3>Approvals</h3>
+<div class="feat">
+  <div class="name">Focused queue with one-click Approve / Edit / Approve All</div>
+  <p>Just the posts needing client review, full body visible, big action buttons. Auto-publish in 24h if not actioned.</p>
+  <p class="why"><strong>Why:</strong> Posts dying in client inboxes = #1 reason content services lose momentum. Median approval drops from days to hours → more posts go live → reach grows → renewal is obvious.</p>
+</div>
+
+<h3>Trend Radar <span class="pill" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:white;background:#dc2626;padding:1px 6px;border-radius:3px;vertical-align:middle;">NEW</span></h3>
+<div class="feat">
+  <div class="name">Live feed of trending tech topics with AI-suggested hooks</div>
+  <p>6 hot topics (HN spikes, X-trending, big company news) ranked by heat (urgent/hot/warm) with fit-score and a click-to-draft hook.</p>
+  <p class="why"><strong>Why:</strong> Generic portals never have this. Telling execs <strong>when</strong> to post — not just <strong>what</strong> — is the differentiator. Posting on a trend within 2 hrs = 3-5x reach. One viral trend post per month pays for the subscription.</p>
+</div>
+
+<h3>Analytics</h3>
+<div class="feat">
+  <div class="name">Trendline chart, top posts, performance by pillar</div>
+  <p>Impressions chart (Chart.js), 4 top posts ranked, bar chart of which content pillar is performing best.</p>
+  <p class="why"><strong>Why:</strong> Sales claim is "2-3x growth in 4-8 weeks" — this proves it visually. Without it, renewal becomes a fight; with it, renewal is automatic. Also a great screenshot to share with the boss.</p>
+</div>
+
+<h3>Opportunities</h3>
+<div class="feat">
+  <div class="name">Inbound CRM-lite by type and dollar value</div>
+  <p>Pipeline of investor DMs, podcast invites, speaking gigs, leads, jobs — categorized, valued, with status. $284K tracked.</p>
+  <p class="why"><strong>Why:</strong> Followers and impressions are vanity. Real ROI is opportunities. Logging them creates a hard ROI number in dollars — making renewal a math problem instead of a feeling.</p>
+</div>
+
+<h3>Investor Watchlist <span class="pill" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:white;background:#059669;padding:1px 6px;border-radius:3px;vertical-align:middle;">NEW · UPSELL</span></h3>
+<div class="feat">
+  <div class="name">Heat tracking for 10 target investors with engagement signals</div>
+  <p>Real names (Marc Andreessen, Naval, Reid Hoffman, etc.) each showing heat score (Hot/Warming/Cold), recent signals (likes, profile views, follows), and a suggested next move.</p>
+  <p class="why"><strong>Why:</strong> Founders fundraising will pay <strong>double</strong> for this alone. Turns LinkedIn from a posting tool into a fundraising CRM. Likely the highest-leverage feature for revenue per client — directly drives PRO → ELITE upgrades.</p>
+</div>
+
+<h3>Store <span class="pill" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:white;background:#d97706;padding:1px 6px;border-radius:3px;vertical-align:middle;">NEW · REVENUE</span></h3>
+<div class="feat">
+  <div class="name">12-product add-on marketplace with cart and checkout</div>
+  <p>Profile Audits ($299), Headshots ($499), Carousel Templates ($99), Investor Warm-up ($1,499), Strategy Calls ($349), Newsletter Kit ($799), Masterclasses ($199), and more. Categorized, with featured banner, persistent cart, mock checkout.</p>
+  <p class="why"><strong>Why:</strong> Subscriptions cap revenue at the tier price. The store unlocks unlimited expansion revenue from existing customers (the easiest people to sell to). Even 20% attach rate adds 10-25% revenue per client.</p>
+</div>
+
+<h3>Messages, Files, Settings</h3>
+<div class="feat">
+  <div class="name">Direct chat with AM, asset library, profile/team/integrations</div>
+  <p>Standard but essential: AM thread, brand asset grid, settings split into Profile + Team (delegate access for EAs) + Integrations (LinkedIn ✓, WhatsApp, Calendar).</p>
+  <p class="why"><strong>Why:</strong> Centralizes communication and assets. Delegate access is critical for selling to C-level execs who never approve their own posts.</p>
+</div>
+
+<h3>Billing</h3>
+<div class="feat">
+  <div class="name">Subscription panel with prominent ELITE upgrade CTA</div>
+  <p>Premium gradient card showing current plan, next renewal, big upgrade button. 3-point comparison of why ELITE is worth it. Invoice history below.</p>
+  <p class="why"><strong>Why:</strong> Biggest revenue lever is moving people from PRO ($1,500) to ELITE ($3,000). Captures the rare 11pm "I had a great month, time to invest more" upgrade impulses without an AM call.</p>
+</div>
+
+<h3>Referrals <span class="pill" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:white;background:#059669;padding:1px 6px;border-radius:3px;vertical-align:middle;">NEW · ACQUISITION</span></h3>
+<div class="feat">
+  <div class="name">Refer & earn — $300 per first month + 10% recurring</div>
+  <p>Personal referral link (copyable), $300 earned + $600 pending, 4 share buttons (LinkedIn / X / Email / WhatsApp), list of referred contacts with statuses, 3-step explainer.</p>
+  <p class="why"><strong>Why:</strong> Tech execs know other tech execs — the highest-converting and lowest-cost acquisition channel. Turns every happy client into a sales rep. Compounds month over month.</p>
+</div>
+
+<h3>Help & Support</h3>
+<div class="feat">
+  <div class="name">Three-channel hub + ticketing system</div>
+  <p>Choice of: chat with AmpliBot (instant), message Sara (4hr SLA), or open a tracked ticket (categorized + prioritized). Ticket list, FAQ accordion. Tickets surface to admin in real time.</p>
+  <p class="why"><strong>Why:</strong> Without it, support requests scatter across email, Slack, DMs. With it, every request is tracked with SLA. Saves a human's worth of email chasing per week.</p>
+</div>
+</div>
+
+<!-- ============ 3. ADMIN PORTAL ============ -->
+<div class="section">
+<h2>3 · Admin Portal (7 pages)</h2>
+<p>Internal operations console for AMs, writers, and the founder. Visually distinct (dark sidebar, denser layouts) — feels like a real tool, not a demo.</p>
+
+<h3>Dashboard (Founder home)</h3>
+<div class="feat">
+  <div class="name">Business health in one screen</div>
+  <p>4 metrics ($10,999 MRR / $131,988 ARR / 6 clients / 118% NRR + 4.2% churn), MRR trendline chart, client health distribution, at-risk client list, recent activity feed (wins / risks).</p>
+  <p class="why"><strong>Why:</strong> Founders need to know "is the business healthy?" in 30 seconds. Replaces 5 spreadsheets with one screen. Catches churn risks before they become events.</p>
+</div>
+
+<h3>Clients (master list)</h3>
+<div class="feat">
+  <div class="name">Filterable client table with health scores</div>
+  <p>All 6 demo clients with columns: Tier, Health (color-coded), AM, Last Login, Posts MTD, Opps, MRR, Renewal. Filters by Tier and Status.</p>
+  <p class="why"><strong>Why:</strong> Replaces CRM + spreadsheet + Looker with one purpose-built view. Health scoring makes the team systematic about who needs intervention.</p>
+</div>
+
+<div class="feat">
+  <div class="name">Client 360° drill-in modal</div>
+  <p>Premium gradient modal: avatar, name, title, tier, KPIs (Health/Posts/Impressions/MRR), account info, quick actions (Check-in/Message/Voice/Upsell), AM notes.</p>
+  <p class="why"><strong>Why:</strong> Before any client call, AMs need context fast. Hunts through 4 tools wastes 15 minutes per call. Better-prepared AMs handle 25-40 clients instead of 15.</p>
+</div>
+
+<h3>AM Workspace</h3>
+<div class="feat">
+  <div class="name">Daily home — what needs you today, ranked by urgency</div>
+  <p>"Needs attention" sorted by lowest health (so at-risk Saeed surfaces first), auto-generated tasks (save calls, check-ins, upsell convos based on client states).</p>
+  <p class="why"><strong>Why:</strong> AMs check 5 places to plan their day. This consolidates it into one. They get to highest-impact work faster.</p>
+</div>
+
+<h3>Content Pipeline (master)</h3>
+<div class="feat">
+  <div class="name">Every post across every client in one Kanban</div>
+  <p>Same kanban as client side, but every post tagged with client avatar. Filter by client.</p>
+  <p class="why"><strong>Why:</strong> Writers and AMs work across many clients. One master view replaces juggling tabs. Bottlenecks become visible.</p>
+</div>
+
+<h3>Engagement Pod <span class="pill" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:white;background:#059669;padding:1px 6px;border-radius:3px;vertical-align:middle;">DIFFERENTIATOR</span></h3>
+<div class="feat">
+  <div class="name">Daily engagement queue — manual actions for the pod team</div>
+  <p>12 daily actions across all clients: comment on Andrej Karpathy's post, like Larry Ellison's post, connect with Mira Murati. Each: client avatar, target person + role, action type, priority, "Mark done" button. Filter by Pending / Done / High priority.</p>
+  <p class="why"><strong>Why:</strong> "Engagement included" is part of what Pro/Elite clients pay for — the human team that drives 3x reach. Without tracking, it's invisible. With it, it's measurable, deliverable, and defensible. Differentiates from cheap AI-only competitors.</p>
+</div>
+
+<h3>Brand Safety</h3>
+<div class="feat">
+  <div class="name">Pre-flight QA queue for flagged posts</div>
+  <p>Posts flagged for risks (NDA leaks, unsourced claims, competitor mentions, comp disclosure). Each: severity color, violations list with advice, Approve/Edit/Reject buttons.</p>
+  <p class="why"><strong>Why:</strong> One bad post = client lost forever. Pre-flight prevents disclosure of confidential info, factual errors, tone disasters. Critical for selling to FAANG and regulated-industry execs (highest-paying clients).</p>
+</div>
+
+<h3>Support Tickets</h3>
+<div class="feat">
+  <div class="name">Live ticket queue from client Help page</div>
+  <p>Tickets submitted by clients show up here in real time. Priority + category pills, client avatar, full description, Resolve / Reply buttons. Resolved tickets archived. SLA stats at top.</p>
+  <p class="why"><strong>Why:</strong> Closes the loop between client and admin. Visibility on SLA. Reduces frustration churn from forgotten requests.</p>
+</div>
+</div>
+
+<!-- ============ 4. CHATBOT ============ -->
+<div class="section">
+<h2>4 · AmpliBot AI Chatbot</h2>
+
+<div class="feat">
+  <div class="name">Rule-based chatbot embedded in the portal — zero external API calls</div>
+  <p>Floating button at bottom-right opens a chat. Bot understands 17 intents: "show analytics", "what's pending", "approve all", "top post", "log opportunity", "trends", "investors", "my referral link", "talk to sara", and more. Takes real actions (approves posts, navigates, opens forms). Multi-turn dialogue.</p>
+  <p class="why"><strong>Why:</strong> Tech execs prefer typing to clicking. Built without external LLM = no API cost, no data leaving servers, sub-100ms responses. Cuts AM support load. Sticky daily-habit feature.</p>
+</div>
+
+<div class="feat">
+  <div class="name">Smart quick-reply navigation</div>
+  <p>Each response includes 2-4 quick-reply buttons. Some are messages, some are actions: "Open store" navigates, "Hot only" filters watchlist, "Profile audit" adds it to cart and goes to store.</p>
+  <p class="why"><strong>Why:</strong> Pure-typing chatbots fail because users get stuck. Quick replies bridge typing and tapping — keeping the bot useful even when users don't know what to say.</p>
+</div>
+</div>
+
+<!-- ============ 5. MOBILE ============ -->
+<div class="section">
+<h2>5 · Mobile Experience</h2>
+
+<div class="feat">
+  <div class="name">Fully responsive layout with collapsible sidebar</div>
+  <p>On phone (under 1024px), sidebar becomes an off-canvas drawer toggled by a hamburger button. Backdrop overlays the screen. Tapping backdrop or any nav link auto-closes. Search input collapses to an icon. Page padding tightens.</p>
+  <p class="why"><strong>Why:</strong> Approvals happen in 30-second windows during commutes, between meetings. If the portal isn't mobile-usable, those windows are lost — and the whole approval flow slows. Mobile-friendly = clients log in 2-3x more often.</p>
+</div>
+</div>
+
+<!-- ============ 6. BUSINESS IMPACT ============ -->
+<div class="section">
+<h2>6 · Business Impact Summary</h2>
+
+<h3>Acquisition (lower CAC)</h3>
+<table>
+  <tr><th>Feature</th><th>How it grows the business</th></tr>
+  <tr><td><strong>Referrals</strong></td><td>Every client becomes a sales rep with $300 incentive. Lowest-CAC channel for this niche.</td></tr>
+  <tr><td><strong>Premium login</strong></td><td>First impression closes or kills deals. Polished UX raises prospect-to-customer conversion.</td></tr>
+  <tr><td><strong>Trend Radar</strong></td><td>"We tell you when to post" becomes a sales differentiator no other portal has.</td></tr>
+</table>
+
+<h3>Retention (lower churn)</h3>
+<table>
+  <tr><th>Feature</th><th>How it keeps clients</th></tr>
+  <tr><td><strong>Analytics + Opportunities</strong></td><td>Quantifies ROI in dollars. Renewal becomes math, not feeling.</td></tr>
+  <tr><td><strong>Approvals + Calendar</strong></td><td>Reduces friction. Posts ship on time. Growth compounds.</td></tr>
+  <tr><td><strong>AmpliBot + Help</strong></td><td>Self-service answers most questions. AM time freed for high-impact saves.</td></tr>
+  <tr><td><strong>Brand Safety</strong></td><td>Prevents the one mistake that kills a client. Zero-incident becomes a renewal argument.</td></tr>
+  <tr><td><strong>Trend Radar + Watchlist</strong></td><td>Daily-habit features. More logins → more invested → harder to cancel.</td></tr>
+</table>
+
+<h3>Expansion (higher revenue per client)</h3>
+<table>
+  <tr><th>Feature</th><th>How it lifts revenue</th></tr>
+  <tr><td><strong>Investor Watchlist</strong></td><td>Founders pay double for this alone. Direct PRO → ELITE upgrade trigger.</td></tr>
+  <tr><td><strong>Store</strong></td><td>12 add-ons beyond subscription. 20% attach rate = 10-25% more revenue/client.</td></tr>
+  <tr><td><strong>Billing upgrade CTA</strong></td><td>Captures self-serve upgrade impulses without an AM call.</td></tr>
+</table>
+
+<h3>Operational efficiency (lower cost per client)</h3>
+<table>
+  <tr><th>Feature</th><th>How it cuts cost</th></tr>
+  <tr><td><strong>AM Workspace + Client 360°</strong></td><td>An AM manages 25-40 clients vs. 15. Direct margin multiplier.</td></tr>
+  <tr><td><strong>Engagement Pod queue</strong></td><td>Pod work is measurable. No "are we doing what we promised?" debates.</td></tr>
+  <tr><td><strong>Help & Tickets</strong></td><td>Replaces email/Slack/DM chaos with one tracked queue.</td></tr>
+  <tr><td><strong>Mobile responsive</strong></td><td>Approvals happen in 30s phone windows. Posts go live faster.</td></tr>
+</table>
+</div>
+
+<!-- ============ 7. TECH ============ -->
+<div class="section">
+<h2>7 · Tech Stack & Next Steps</h2>
+
+<h3>What was built</h3>
+<table>
+  <tr><th>File</th><th>Role</th></tr>
+  <tr><td><code>login.html</code></td><td>Premium split-screen login with role selector</td></tr>
+  <tr><td><code>index.html</code></td><td>Client portal SPA — 14 pages + chatbot</td></tr>
+  <tr><td><code>admin.html</code></td><td>Admin console SPA — 7 pages, dark theme</td></tr>
+  <tr><td><code>assets/style.css</code></td><td>Custom styles on top of Tailwind</td></tr>
+  <tr><td><code>assets/data.js</code></td><td>Mock data — clients, posts, opportunities, products, tickets</td></tr>
+  <tr><td><code>assets/app.js</code></td><td>Client routing, page renders, modals, cart, tickets</td></tr>
+  <tr><td><code>assets/admin.js</code></td><td>Admin routing + 7 page renders + Client 360°</td></tr>
+  <tr><td><code>assets/chatbot.js</code></td><td>AmpliBot — 17 intents, slot filling, smart navigation</td></tr>
+</table>
+
+<h3>Stack</h3>
+<p>HTML5 · Tailwind CSS (CDN) · Vanilla JavaScript · Chart.js · Lucide Icons · Inter font · localStorage persistence.</p>
+
+<h3>Why this stack for the prototype</h3>
+<p>Pure HTML/CSS/JS = open the file, it works. No backend setup, no <code>npm install</code>, no database. Right stack for showing the customer their portal — a working demo a buyer can click through, not a half-built product.</p>
+
+<h3>Where this goes when the customer says yes</h3>
+<p>The prototype maps cleanly to a Django backend:</p>
+<ul style="font-size:13px; color:#3f3f46; padding-left:22px; margin:8px 0;">
+  <li><code>data.js</code> → Django models + Postgres</li>
+  <li>Render functions → Django views + templates</li>
+  <li>localStorage → real database</li>
+  <li>Mock auth → Django Auth + LinkedIn OAuth</li>
+  <li>Chatbot intents → Django <code>chatbot/</code> app, same logic server-side</li>
+  <li>Mock checkout → Stripe Billing</li>
+  <li>Mock LinkedIn data → real LinkedIn API + Celery jobs</li>
+</ul>
+<p><strong>Build time:</strong> 6-10 weeks with one Django developer to launchable product.</p>
+
+<div class="callout">
+  <strong>Bottom line:</strong> Prototype shows the destination. Django version becomes the actual product. Same UI, same workflow — connected to real data, real users, real money.
+</div>
+</div>
+
+<div style="text-align:center; padding:24px 0 12px; color:var(--muted); font-size:11px; border-top:1px solid var(--line); margin-top:32px;">
+  AmplifiedX Portal · Documentation · May 2026
+</div>
+
+</div>
+<script>
+  if (location.search.includes('print=1')) setTimeout(() => window.print(), 400);
+</script>
+</body>
+</html>

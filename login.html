@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign in · AmplifiedX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { sans: ['Inter','system-ui','sans-serif'] },
+        colors: { brand: { 50:'#f5f3ff',100:'#ede9fe',200:'#ddd6fe',300:'#c4b5fd',400:'#a78bfa',500:'#8b5cf6',600:'#7c3aed',700:'#6d28d9',800:'#5b21b6',900:'#4c1d95' } }
+      } }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; letter-spacing: -0.005em; }
+    .gradient-bg {
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(167,139,250,0.45), transparent 55%),
+        radial-gradient(ellipse at 85% 75%, rgba(6,182,212,0.35), transparent 55%),
+        radial-gradient(ellipse at 60% 10%, rgba(236,72,153,0.25), transparent 60%),
+        linear-gradient(135deg, #1e1b4b 0%, #0f0a2e 60%, #000 100%);
+    }
+    .float-card {
+      backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .animate-float { animation: floaty 5s ease-in-out infinite; }
+    .animate-float-2 { animation: floaty 5s ease-in-out infinite; animation-delay: -2s; }
+    .animate-float-3 { animation: floaty 5s ease-in-out infinite; animation-delay: -3.5s; }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased min-h-screen">
+
+<div class="grid lg:grid-cols-5 min-h-screen">
+
+  <!-- ==================== LEFT — FORM ==================== -->
+  <div class="lg:col-span-2 flex flex-col px-8 sm:px-14 py-8 lg:py-10">
+
+    <!-- Logo -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white shadow-md">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+      </div>
+      <div>
+        <div class="font-bold text-[16px] leading-tight">AmplifiedX</div>
+        <div class="text-[11px] text-zinc-500 leading-tight">Personal Brand Portal</div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="flex-1 flex items-center mt-10 lg:mt-0">
+      <div class="w-full max-w-sm mx-auto">
+        <h1 class="text-3xl font-bold tracking-tight">Welcome back</h1>
+        <p class="text-zinc-500 mt-1.5">Sign in to manage your LinkedIn presence.</p>
+
+        <!-- LinkedIn SSO -->
+        <button onclick="enterDemo('client')" class="mt-7 w-full flex items-center justify-center gap-2.5 bg-[#0a66c2] hover:bg-[#0958a8] transition text-white font-medium rounded-xl py-3 text-sm">
+          <i data-lucide="linkedin" class="w-4 h-4"></i>
+          Continue with LinkedIn
+        </button>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3 my-5 text-xs text-zinc-400 uppercase tracking-wider">
+          <div class="flex-1 h-px bg-zinc-200"></div><span>or</span><div class="flex-1 h-px bg-zinc-200"></div>
+        </div>
+
+        <!-- Email -->
+        <form onsubmit="event.preventDefault(); enterDemo('client');" class="space-y-3">
+          <div>
+            <label class="text-[12px] font-medium text-zinc-700">Email</label>
+            <input type="email" value="vishal@microsoft.com" class="mt-1 w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-200 focus:border-brand-400" placeholder="you@company.com"/>
+          </div>
+          <div>
+            <div class="flex justify-between items-baseline">
+              <label class="text-[12px] font-medium text-zinc-700">Password</label>
+              <a class="text-[11px] text-brand-600 hover:text-brand-700 cursor-pointer">Forgot?</a>
+            </div>
+            <input type="password" value="demo-password-123" class="mt-1 w-full px-3.5 py-2.5 text-sm border border-zinc-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-200 focus:border-brand-400" placeholder="••••••••"/>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-zinc-600">
+            <input type="checkbox" checked class="rounded border-zinc-300 text-brand-600 focus:ring-brand-300"/>
+            Remember me on this device
+          </label>
+
+          <button type="submit" class="w-full bg-zinc-900 hover:bg-zinc-800 transition text-white font-medium rounded-xl py-3 text-sm mt-2">
+            Sign in
+          </button>
+        </form>
+
+        <!-- Demo bypass — three roles -->
+        <div class="mt-4 pt-4 border-t border-dashed border-zinc-200">
+          <div class="text-[11px] uppercase tracking-wider text-zinc-400 font-semibold mb-2">Quick demo access</div>
+          <div class="space-y-1.5">
+            <button onclick="enterDemo('client')" class="w-full text-left text-xs px-3 py-2 rounded-lg border border-zinc-200 hover:border-brand-300 hover:bg-brand-50 transition flex items-center justify-between group">
+              <span class="flex items-center gap-2"><i data-lucide="user" class="w-3.5 h-3.5 text-zinc-500"></i><span><b>Vishal Kumar</b> · Client (Pro)</span></span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition"></i>
+            </button>
+            <button onclick="enterDemo('am')" class="w-full text-left text-xs px-3 py-2 rounded-lg border border-zinc-200 hover:border-brand-300 hover:bg-brand-50 transition flex items-center justify-between group">
+              <span class="flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5 text-zinc-500"></i><span><b>Sara Mehta</b> · Account Manager</span></span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition"></i>
+            </button>
+            <button onclick="enterDemo('founder')" class="w-full text-left text-xs px-3 py-2 rounded-lg border border-zinc-200 hover:border-brand-300 hover:bg-brand-50 transition flex items-center justify-between group">
+              <span class="flex items-center gap-2"><i data-lucide="crown" class="w-3.5 h-3.5 text-zinc-500"></i><span><b>Founder</b> · Admin (full access)</span></span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-zinc-400 group-hover:text-brand-600 group-hover:translate-x-0.5 transition"></i>
+            </button>
+          </div>
+        </div>
+
+        <p class="text-center text-xs text-zinc-500 mt-8">
+          New to AmplifiedX? <a class="text-brand-600 hover:text-brand-700 font-medium cursor-pointer">Request a strategy call</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-[11px] text-zinc-400 mt-6">
+      © 2026 AmplifiedX · <a class="hover:text-zinc-600">Privacy</a> · <a class="hover:text-zinc-600">Terms</a>
+    </div>
+  </div>
+
+  <!-- ==================== RIGHT — HERO ==================== -->
+  <div class="hidden lg:flex lg:col-span-3 gradient-bg relative overflow-hidden text-white p-14 flex-col justify-between">
+
+    <!-- Top quote -->
+    <div class="relative z-10 max-w-md">
+      <div class="text-xs uppercase tracking-widest opacity-70 mb-3">Trusted by 200+ tech leaders</div>
+      <p class="text-2xl font-medium leading-snug">"AmplifiedX 10x'd my LinkedIn reach in 8 weeks. Two podcast invites and a board offer came directly from posts they wrote."</p>
+      <div class="flex items-center gap-3 mt-5">
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center font-bold">FA</div>
+        <div>
+          <div class="font-semibold text-sm">Farrukh Ahmed</div>
+          <div class="text-xs opacity-70">Sales Director · Oracle</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating stat cards -->
+    <div class="relative z-10 grid grid-cols-2 gap-4 max-w-lg">
+      <div class="float-card rounded-2xl p-5 animate-float">
+        <div class="text-[10px] uppercase tracking-widest opacity-70">This month</div>
+        <div class="text-3xl font-bold mt-1">+312%</div>
+        <div class="text-xs opacity-80 mt-0.5">Impressions growth</div>
+      </div>
+      <div class="float-card rounded-2xl p-5 animate-float-2">
+        <div class="text-[10px] uppercase tracking-widest opacity-70">Pipeline</div>
+        <div class="text-3xl font-bold mt-1">$284K</div>
+        <div class="text-xs opacity-80 mt-0.5">Inbound opportunities</div>
+      </div>
+      <div class="float-card rounded-2xl p-5 col-span-2 animate-float-3 flex items-center gap-4">
+        <div class="w-10 h-10 rounded-lg bg-white/15 flex items-center justify-center"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
+        <div class="flex-1">
+          <div class="font-semibold text-sm">AmpliBot is online</div>
+          <div class="text-xs opacity-80">Approving posts, drafting ideas, and tracking opportunities — inside your portal.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating decorative blobs -->
+    <div class="absolute top-10 right-10 w-72 h-72 rounded-full bg-cyan-400/20 blur-3xl"></div>
+    <div class="absolute bottom-32 -right-20 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+  </div>
+
+</div>
+
+<script>
+  lucide.createIcons();
+  function enterDemo(role = 'client') {
+    const sessions = {
+      client:  { user: 'Vishal Kumar', role: 'client',  redirect: 'index.html' },
+      am:      { user: 'Sara Mehta',   role: 'am',      redirect: 'admin.html?role=am' },
+      founder: { user: 'Khem (Founder)', role: 'founder', redirect: 'admin.html?role=founder' },
+    };
+    const s = sessions[role] || sessions.client;
+    localStorage.setItem('ampx_session', JSON.stringify({ user: s.user, role: s.role, loggedAt: Date.now() }));
+    window.location.href = s.redirect;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+/* ===== AmplifiedX Portal — custom polish on top of Tailwind ===== */
+
+html, body { height: 100%; }
+body { letter-spacing: -0.005em; }
+
+/* Hide scrollbar polish */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Sidebar nav links */
+.nav-link {
+  color: #3f3f46;
+  font-weight: 500;
+  transition: all 150ms ease;
+}
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.6);
+  color: #18181b;
+}
+.nav-link.active {
+  background: white;
+  color: #6d28d9;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.03);
+}
+.nav-link.active i { color: #7c3aed; }
+
+/* Pages */
+.page { animation: fadein 200ms ease; }
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Action cards (Home) */
+.action-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  transition: all 150ms ease;
+}
+.action-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+}
+
+/* Stat cards */
+.stat-card {
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+/* Kanban */
+.kanban-col {
+  background: #f4f4f5;
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 200px;
+}
+.kanban-col-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  color: #52525b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 8px;
+}
+.post-card {
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+.post-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+.post-card .preview {
+  font-size: 12px;
+  color: #3f3f46;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Chat bubbles */
+.bot-bubble {
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  border-top-left-radius: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  max-width: 85%;
+  line-height: 1.5;
+  color: #18181b;
+}
+.user-bubble {
+  background: #7c3aed;
+  color: white;
+  border-radius: 14px;
+  border-top-right-radius: 4px;
+  padding: 8px 12px;
+  font-size: 13px;
+  max-width: 85%;
+  margin-left: auto;
+  line-height: 1.5;
+}
+.bot-row { display: flex; gap: 6px; align-items: flex-start; }
+.bot-avatar {
+  width: 26px; height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  display: flex; align-items: center; justify-content: center;
+  color: white; flex-shrink: 0;
+}
+.quick-reply {
+  font-size: 11px;
+  background: #f5f3ff;
+  color: #6d28d9;
+  border: 1px solid #ddd6fe;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 120ms ease;
+  font-weight: 500;
+}
+.quick-reply:hover {
+  background: #ede9fe;
+  border-color: #c4b5fd;
+}
+
+/* Badge pills for post status */
+.pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.pill-idea     { background: #f4f4f5; color: #52525b; }
+.pill-draft    { background: #fef3c7; color: #92400e; }
+.pill-review   { background: #dbeafe; color: #1e40af; }
+.pill-approved { background: #d1fae5; color: #065f46; }
+.pill-scheduled{ background: #ede9fe; color: #5b21b6; }
+.pill-live     { background: #18181b; color: white; }
+
+/* Pillar performance bar */
+.pillar-bar { height: 8px; background: #f4f4f5; border-radius: 4px; overflow: hidden; }
+.pillar-bar > div { height: 100%; background: linear-gradient(90deg, #7c3aed, #a78bfa); border-radius: 4px; }
+
+/* File card */
+.file-card {
+  background: white;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.file-card:hover { border-color: #c4b5fd; box-shadow: 0 4px 10px rgba(0,0,0,0.04); }
+.file-thumb { height: 120px; display: flex; align-items: center; justify-content: center; }
+
+/* Smooth toast */
+#toast { animation: slideup 200ms ease; }
+@keyframes slideup {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ===== Feature card (Home — Assembly-style) ===== */
+.feature-card {
+  background: white;
+  border: 1px solid #f1f1f1;
+  border-radius: 16px;
+  padding: 24px 22px;
+  transition: all 180ms ease;
+}
+.feature-card:hover {
+  border-color: #e4e4e7;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+.feature-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin-top: 22px;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+  color: #18181b;
+}
+.feature-card p {
+  font-size: 13.5px;
+  color: #71717a;
+  line-height: 1.55;
+}
+
+/* ===== Store ===== */
+.cat-chip {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #e4e4e7;
+  background: white;
+  color: #52525b;
+  white-space: nowrap;
+  transition: all 120ms ease;
+  cursor: pointer;
+}
+.cat-chip:hover {
+  border-color: #c4b5fd;
+  color: #6d28d9;
+}
+.cat-chip.active {
+  background: #18181b;
+  border-color: #18181b;
+  color: white;
+}
+
+.store-card {
+  background: white;
+  border: 1px solid #f1f1f1;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 200ms ease;
+  display: flex;
+  flex-direction: column;
+}
+.store-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.10);
+  transform: translateY(-2px);
+}
+.store-card-thumb {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.store-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(255,255,255,0.96);
+  color: #18181b;
+  padding: 3px 8px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.10);
+}
+
+/* Cart drawer animation */
+#cart-drawer { animation: fadein 150ms ease; }
+#cart-drawer > div { animation: slidein 220ms cubic-bezier(0.4,0,0.2,1); }
+@keyframes slidein {
+  from { transform: translateX(20px); opacity: 0.6; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* Lighter, more refined borders site-wide */
+.action-card { border-color: #f1f1f1; }
+.stat-card   { border-color: #f1f1f1; }
+.post-card   { border-color: #f1f1f1; }
+
+/* ===== ADMIN sidebar ===== */
+.adm-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #d4d4d8;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 120ms ease;
+  cursor: pointer;
+}
+.adm-link:hover {
+  background: rgba(255,255,255,0.05);
+  color: white;
+}
+.adm-link.active {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  color: white;
+  box-shadow: 0 2px 8px rgba(124,58,237,0.3);
+}
+.adm-link.active i { color: white; }
+.adm-link-disabled {
+  color: #52525b !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.adm-page { animation: fadein 200ms ease; }
+
+/* ===== Metric card (admin denser) ===== */
+.metric-card {
+  background: white;
+  border: 1px solid #f1f1f1;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* ===== Health pill ===== */
+.health-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  min-width: 36px;
+  justify-content: center;
+}
+.health-healthy   { background: #d1fae5; color: #065f46; }
+.health-expansion { background: #ede9fe; color: #5b21b6; }
+.health-at-risk   { background: #fef3c7; color: #92400e; }
+.health-churning  { background: #fee2e2; color: #991b1b; }
+
+/* ===== Tier pill ===== */
+.tier-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+}
+.tier-spark { background: #f4f4f5; color: #52525b; }
+.tier-pro   { background: #ede9fe; color: #5b21b6; }
+.tier-elite { background: linear-gradient(90deg, #18181b, #4c1d95); color: white; }
+
+/* Admin table */
+table tbody tr { transition: background 100ms ease; }
+
+/* Modal animation */
+#client360-modal { animation: fadein 150ms ease; }
+#client360-modal > div { animation: scalein 220ms cubic-bezier(0.4,0,0.2,1); }
+@keyframes scalein {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== Contact card (Help page) ===== */
+.contact-card {
+  display: block;
+  background: white;
+  border: 1px solid #f1f1f1;
+  border-radius: 16px;
+  padding: 22px;
+  transition: all 180ms ease;
+  cursor: pointer;
+}
+.contact-card:hover {
+  border-color: #c4b5fd;
+  box-shadow: 0 6px 20px rgba(124,58,237,0.08);
+  transform: translateY(-1px);
+}
+.contact-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  color: #18181b;
+}
+.contact-card p {
+  font-size: 12.5px;
+  color: #71717a;
+  line-height: 1.5;
+}
+.contact-card .contact-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d28d9;
+  margin-top: 12px;
+}
+.contact-card:hover .contact-cta {
+  gap: 6px;
+}
+
+/* ===== Engagement filter chips ===== */
+.eg-filter { font-size: 12px; padding: 6px 12px; }
+
+/* FAQ summary marker hide */
+details > summary::-webkit-details-marker { display: none; }
+details > summary::marker { content: ''; }
+
+/* ===== Referral share buttons ===== */
+.share-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e4e4e7;
+  border-radius: 10px;
+  background: white;
+  font-size: 13px;
+  font-weight: 500;
+  color: #18181b;
+  transition: all 120ms ease;
+  cursor: pointer;
+}
+.share-btn:hover {
+  border-color: #c4b5fd;
+  background: #faf5ff;
+}
+
+/* Watchlist filter chips */
+.wl-filter { font-size: 12px; padding: 6px 12px; }

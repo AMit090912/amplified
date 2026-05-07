@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:assembly.com)",
+      "WebFetch(domain:www.theamplifiedx.com)",
+      "Bash(start \"\" \"c:/Users/khemc/OneDrive/Desktop/AmplifiedX/index.html\")",
+      "Bash(start \"\" \"c:/Users/khemc/OneDrive/Desktop/AmplifiedX/login.html\")",
+      "Bash(start \"\" \"c:/Users/khemc/OneDrive/Desktop/AmplifiedX/documentation.html\")"
+    ]
+  }
+}
